@@ -144,6 +144,7 @@ function useTweaks() {
     document.documentElement.dataset.density = tweaks.density;
     document.documentElement.dataset.palette = tweaks.palette;
     document.documentElement.dataset.lang = tweaks.lang;
+    document.documentElement.lang = tweaks.lang;
     document.documentElement.style.setProperty("--decor-opacity", (tweaks.decor / 100).toFixed(2));
   }, [tweaks]);
   return [tweaks, setTweaks];
@@ -263,8 +264,9 @@ function SidebarNav({
 }
 
 // ---------- Pages ----------
-function RussianArticle({ setPage }) {
+function ResearchArticle({ setPage, lang }) {
   const h = React.createElement;
+  const t = (ru, en) => lang === 'ru' ? ru : en;
   const [posts, setPosts] = useState(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -309,7 +311,7 @@ function RussianArticle({ setPage }) {
     ['VVdeC', /vvdec/i], ['MicroQuickJS', /microquickjs/i], ['littlefs', /littlefs/i], ['dhcpcd', /dhcpcd/i]
   ];
   const groups = projects.map(([name, pattern]) => ({ name, entries: [] }));
-  const other = { name: 'Другие публикации', entries: [] };
+  const other = { name: t('Другие публикации', 'Other publications'), entries: [] };
   (posts || []).forEach(post => {
     const searchable = [post.title, ...post.references, ...post.poc].join(' ');
     const index = projects.findIndex(([, pattern]) => pattern.test(searchable));
@@ -342,234 +344,48 @@ function RussianArticle({ setPage }) {
   ];
   const sourceNumbers = { 'GPAC / MP4Box': 1, 'libjxl / JPEG XL': 2, 'lwext4': 3,
     'MediaInfoLib': 4, 'FFmpeg': 5, 'VVdeC': 6, 'MicroQuickJS': 7, 'littlefs': 8, 'dhcpcd': 9 };
-  const feedLink = () => h('a', { href: '#rss', onClick: e => { e.preventDefault(); setPage('rss'); } }, 'ленте CVE RSS');
+  const feedLink = () => h('a', { href: '#rss', onClick: e => { e.preventDefault(); setPage('rss'); } }, t('ленте CVE RSS', 'CVE RSS feed'));
   return h('article', { className: 'research-paper' },
     h('header', { className: 'paper-header' },
-      h('h1', null, 'ИССЛЕДОВАНИЕ БЕЗОПАСНОСТИ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ С ОТКРЫТЫМ ИСХОДНЫМ КОДОМ'),
-      h('p', { className: 'paper-label' }, 'УДК 004.056 + 004.415.53'),
+      h('h1', null, t('ИССЛЕДОВАНИЕ БЕЗОПАСНОСТИ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ С ОТКРЫТЫМ ИСХОДНЫМ КОДОМ', 'SECURITY RESEARCH IN OPEN-SOURCE SOFTWARE')),
+      lang === 'ru' && h('p', { className: 'paper-label' }, 'УДК 004.056 + 004.415.53'),
       h('div', { className: 'paper-author' },
-        h('strong', null, 'Шведов Александр'), h('span', null, 'SDLC-инженер, DAST-исследователь'),
+        h('strong', null, t('Шведов Александр', 'Alexander Shvedov')), h('span', null, t('SDLC-инженер, DAST-исследователь', 'SDLC engineer, DAST researcher')),
         h('span', null, 'E-mail: ', h('a', { href: 'mailto:shvedov@gmx.com' }, 'shvedov@gmx.com')),
         h('span', null, 'GitHub: ', h('a', { href: 'https://github.com/sigdevel' }, 'github.com/sigdevel')))),
-    h('section', { className: 'paper-section paper-abstract' }, h('h2', null, 'Аннотация'),
-      h('p', null, 'Страница представляет собой попытку собрать основные направления интересов, с опубликованными результатами изысканий в сфере безопасности ПО. В центре внимания - динамический анализ, фаззинг и выявление дефектов при обработке структурированных данных. Публикации об уязвимостях и материалы к ним собраны в ', feedLink(), '.'),
-      h('p', { className: 'paper-keywords' }, h('strong', null, 'Ключевые слова: '), 'информационная безопасность, SDLC, DAST, фаззинг, анализ уязвимостей, открытое программное обеспечение.')),
-    h('section', { className: 'paper-section' }, h('h2', null, 'Тезисы'),
+    h('section', { className: 'paper-section paper-abstract' }, h('h2', null, t('Аннотация', 'Abstract')),
+      h('p', null, t('Страница представляет собой попытку собрать основные направления интересов, с опубликованными результатами изысканий в сфере безопасности ПО. В центре внимания - динамический анализ, фаззинг и выявление дефектов при обработке структурированных данных. Публикации об уязвимостях и материалы к ним собраны в ', 'This page brings together my main areas of interest and published results in software security research. It focuses on dynamic analysis, fuzzing, and identifying defects in the processing of structured data. Vulnerability disclosures and related materials are collected in the '), feedLink(), '.'),
+      h('p', { className: 'paper-keywords' }, h('strong', null, t('Ключевые слова: ', 'Keywords: ')), t('информационная безопасность, SDLC, DAST, фаззинг, анализ уязвимостей, открытое программное обеспечение.', 'information security, SDLC, DAST, fuzzing, vulnerability analysis, open-source software.'))),
+    lang === 'en' && h('section', { className: 'paper-section' }, h('h2', null, 'Introduction'),
+      h('p', null, 'Open-source software is a focus of this security research. This page brings together the methods used and the resulting public vulnerability disclosures across the projects studied.')),
+    h('section', { className: 'paper-section' }, h('h2', null, t('Тезисы', 'Methodology')),
       h('ol', { className: 'paper-theses' },
-        h('li', null, 'Исследование безопасности приложений методами динамического анализа и фаззинга, в том числе с учётом структуры входных данных.'),
-        h('li', null, 'Разработка инструментов и тестовых окружений для анализа программного обеспечения и воспроизведения дефектов.'),
-        h('li', null, 'Проведение работ по оценке безопасности и подготовке к сертификации; публикация результатов и взаимодействие с разработчиками открытых проектов.')),
-      h('p', null, 'В исследованиях применяется инструментарий фаззинга AFL++; сведения об опыте и проектах приведены в ', h('a', { href: '#cv', onClick: e => { e.preventDefault(); setPage('cv'); } }, 'CV'), '.')),
-    h('section', { className: 'paper-section' }, h('h2', null, 'Аргументация'),
-      h('p', null, 'Практическую основу составляют публикации об обнаруженных уязвимостях. Ниже записи из ', feedLink(), ' сгруппированы по исследованным продуктам; каждая ссылка ведёт к соответствующей публикации или записи CVE.'),
-      !posts && !failed && h('p', { role: 'status' }, 'Загрузка публикаций…'),
-      failed && h('p', { role: 'alert' }, 'Не удалось загрузить публикации. Откройте ', feedLink(), '.'),
+        h('li', null, t('Исследование безопасности приложений методами динамического анализа и фаззинга, в том числе с учётом структуры входных данных.', 'Researching application security through dynamic analysis and fuzzing, including structure-aware testing.')),
+        h('li', null, t('Разработка инструментов и тестовых окружений для анализа программного обеспечения и воспроизведения дефектов.', 'Developing tools and test environments for software analysis and defect reproduction.')),
+        h('li', null, t('Проведение работ по оценке безопасности и подготовке к сертификации; публикация результатов и взаимодействие с разработчиками открытых проектов.', 'Assessing security and preparing for certification; publishing findings and working with open-source maintainers.'))),
+      h('p', null, t('В исследованиях применяется инструментарий фаззинга AFL++; сведения об опыте и проектах приведены в ', 'The research uses AFL++ fuzzing tools; further details on experience and projects are available in the '), h('a', { href: '#cv', onClick: e => { e.preventDefault(); setPage('cv'); } }, 'CV'), '.')),
+    h('section', { className: 'paper-section' }, h('h2', null, t('Аргументация', 'Results')),
+      h('p', null, t('Практическую основу составляют публикации об обнаруженных уязвимостях. Ниже записи из ', 'The practical basis consists of published vulnerability disclosures. Entries from the '), feedLink(), t(' сгруппированы по исследованным продуктам; каждая ссылка ведёт к соответствующей публикации или записи CVE.', ' are grouped below by the products studied; each link leads to the relevant disclosure or CVE record.')),
+      !posts && !failed && h('p', { role: 'status' }, t('Загрузка публикаций…', 'Loading publications…')),
+      failed && h('p', { role: 'alert' }, t('Не удалось загрузить публикации. Откройте ', 'Could not load publications. Open the '), feedLink(), '.'),
       posts && h('div', { className: 'paper-findings' }, groups.filter(group => group.entries.length).map(group =>
         h('details', { className: 'paper-project', key: group.name },
-          h('summary', null, h('span', null, group.name, sourceNumbers[group.name] && h('a', { className: 'paper-citation', href: `#paper-source-${sourceNumbers[group.name]}`, onClick: event => event.stopPropagation(), 'aria-label': `Источник ${sourceNumbers[group.name]}: ${group.name}` }, ` [${sourceNumbers[group.name]}]`)), h('span', { className: 'paper-count' }, group.entries.length, ' публ.')),
+          h('summary', null, h('span', null, group.name, sourceNumbers[group.name] && h('a', { className: 'paper-citation', href: `#paper-source-${sourceNumbers[group.name]}`, onClick: event => event.stopPropagation(), 'aria-label': `${t('Источник', 'Source')} ${sourceNumbers[group.name]}: ${group.name}` }, ` [${sourceNumbers[group.name]}]`)), h('span', { className: 'paper-count' }, group.entries.length, t(' публ.', ' publications'))),
           h('ul', null, group.entries.map(post => h('li', { key: post.url }, h('a', { href: post.url, target: '_blank', rel: 'noopener noreferrer' }, post.title), post.date && h('time', { dateTime: post.date }, post.date))))))),
-      h('p', { className: 'paper-note' }, 'Для GPAC, libjxl и lwext4 исходный код исследуемых проектов доступен в репозиториях [1, 2, 3]. Число публикаций отражает содержимое ленты и может меняться.')),
-    h('section', { className: 'paper-section paper-sources' }, h('h2', null, 'Источники'),
-      h('ol', null, sources.map(([name, url], index) => h('li', { key: url, id: `paper-source-${index + 1}` }, name, ' : репозиторий исходного кода. - Текст : электронный // GitHub : сайт. - URL: ', h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, url), ` (дата обращения: ${accessDate}).`))))
+    ),
+    lang === 'en' && h('section', { className: 'paper-section' }, h('h2', null, 'Discussion'),
+      h('p', null, 'I am open to contract work and joint research on your or any open projects. I will consider your proposals.')),
+    lang === 'ru' && h('section', { className: 'paper-section' }, h('h2', null, 'Коллаборация'),
+      h('p', null, 'Открыт к контрактной работе и совместному исследованию ваших или любых открытых проектов. Рассмотрю предложения.')),
+    h('section', { className: `paper-section paper-sources ${lang === 'en' ? 'paper-sources--ieee' : ''}` }, h('h2', null, t('Источники', 'References')),
+      h('ol', null, sources.map(([name, url], index) => h('li', { key: url, id: `paper-source-${index + 1}` },
+        lang === 'ru'
+          ? h(React.Fragment, null, name, ' : репозиторий исходного кода. - Текст : электронный // GitHub : сайт. - URL: ', h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, url), ` (дата обращения: ${accessDate}).`)
+          : h(React.Fragment, null, `“${name},” GitHub repository. Accessed: Dec. 13, 2026. [Online]. Available: `, h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, url))))))
   );
 }
-function HomePage({
-  tweaks,
-  setPage
-}) {
-  const lang = tweaks.lang;
-  if (lang === "ru") return React.createElement(RussianArticle, { setPage });
-  return /*#__PURE__*/React.createElement("div", {
-    className: "page"
-  }, /*#__PURE__*/React.createElement("header", {
-    className: "hero hero--home"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "hero-grid",
-    "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "hero-body"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "hero-eyebrow"
-  }, lang === "ru" ? "CV · заметки · обзоры" : "CV · notes · reviews"), /*#__PURE__*/React.createElement("h1", {
-    className: "hero-title"
-  }, /*#__PURE__*/React.createElement(L, {
-    en: "Alexander Shvedov",
-    ru: "\u0410\u043B\u0435\u043A\u0441\u0430\u043D\u0434\u0440 \u0428\u0432\u0435\u0434\u043E\u0432",
-    lang: lang
-  })), /*#__PURE__*/React.createElement("p", {
-    className: "hero-lead"
-  }, /*#__PURE__*/React.createElement(L, {
-    en: "SDLC engineer and DAST researcher. I build structure-aware fuzzers, run compliance-grade security reviews for a national certification scheme, and open-source tooling for binary analysis.",
-    ru: "SDLC-\u0438\u043D\u0436\u0435\u043D\u0435\u0440 \u0438 DAST-\u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C. \u0420\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 structure-aware \u0444\u0430\u0437\u0437\u0435\u0440\u043E\u0432; \u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0440\u0430\u0431\u043E\u0442 \u043F\u043E \u0442\u0440\u0435\u0431\u043E\u0432\u0430\u043D\u0438\u044F\u043C \u0424\u0421\u0422\u042D\u041A \u0420\u0424; \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u0432.",
-    lang: lang
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "hero-cta"
-  }, /*#__PURE__*/React.createElement("a", {
-    className: "btn btn--primary",
-    href: "#cv",
-    onClick: e => {
-      e.preventDefault();
-      setPage("cv");
-    }
-  }, /*#__PURE__*/React.createElement(L, {
-    en: "Read CV",
-    ru: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C CV",
-    lang: lang
-  }), /*#__PURE__*/React.createElement("span", {
-    "aria-hidden": "true"
-  }, "\u2192")), /*#__PURE__*/React.createElement("a", {
-    className: "btn btn--ghost",
-    href: "#reviews",
-    onClick: e => {
-      e.preventDefault();
-      setPage("reviews");
-    }
-  }, /*#__PURE__*/React.createElement(L, {
-    en: "Latest reviews",
-    ru: "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 \u043E\u0431\u0437\u043E\u0440\u044B",
-    lang: lang
-  }))))), /*#__PURE__*/React.createElement("section", {
-    className: "section"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "section-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "section-kicker"
-  }, "01"), /*#__PURE__*/React.createElement("h2", null, /*#__PURE__*/React.createElement(L, {
-    en: "Navigation",
-    ru: "\u041D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044F",
-    lang: lang
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "portal-grid"
-  }, /*#__PURE__*/React.createElement("a", {
-    className: "portal-card",
-    href: "#cv",
-    onClick: e => {
-      e.preventDefault();
-      setPage("cv");
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "portal-icon"
-  }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 24 24",
-    width: "22",
-    height: "22",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "1.6"
-  }, /*#__PURE__*/React.createElement("rect", {
-    x: "4",
-    y: "3",
-    width: "16",
-    height: "18",
-    rx: "2"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "8",
-    y1: "8",
-    x2: "16",
-    y2: "8"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "8",
-    y1: "12",
-    x2: "16",
-    y2: "12"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "8",
-    y1: "16",
-    x2: "13",
-    y2: "16"
-  }))), /*#__PURE__*/React.createElement("h3", null, "CV"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement(L, {
-    en: "Roles, skills, contributions",
-    ru: "\u0420\u043E\u043B\u0438, \u043D\u0430\u0432\u044B\u043A\u0438, \u043A\u043E\u043D\u0442\u0440\u0438\u0431\u044C\u044E\u0442\u0438\u043D\u0433",
-    lang: lang
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "portal-arrow"
-  }, "\u2192")), /*#__PURE__*/React.createElement("a", {
-    className: "portal-card",
-    href: "#reviews",
-    onClick: e => {
-      e.preventDefault();
-      setPage("reviews");
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "portal-icon"
-  }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 24 24",
-    width: "22",
-    height: "22",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "1.6"
-  }, /*#__PURE__*/React.createElement("path", {
-    d: "M4 5 L20 5 L20 19 L4 19 Z"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "4",
-    y1: "9",
-    x2: "20",
-    y2: "9"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "8",
-    cy: "14",
-    r: "1.5",
-    fill: "currentColor"
-  }))), /*#__PURE__*/React.createElement("h3", null, "Reviews"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement(L, {
-    en: "Vulnerability write-ups and methodology notes",
-    ru: "\u0420\u0430\u0437\u0431\u043E\u0440\u044B \u0443\u044F\u0437\u0432\u0438\u043C\u043E\u0441\u0442\u0435\u0439 \u0438 \u043C\u0435\u0442\u043E\u0434\u043E\u043B\u043E\u0433\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
-    lang: lang
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "portal-arrow"
-  }, "\u2192")), /*#__PURE__*/React.createElement("a", {
-    className: "portal-card",
-    href: "#tools",
-    onClick: e => {
-      e.preventDefault();
-      setPage("tools");
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "portal-icon"
-  }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 24 24",
-    width: "22",
-    height: "22",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "1.6"
-  }, /*#__PURE__*/React.createElement("path", {
-    d: "M14 3 L21 10 L14 17 L14 13 L10 13 L10 17 L3 10 L10 3 L10 7 L14 7 Z"
-  }))), /*#__PURE__*/React.createElement("h3", null, "Tools"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement(L, {
-    en: "Utilities in development",
-    ru: "\u0423\u0442\u0438\u043B\u0438\u0442\u044B \u0432 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0435",
-    lang: lang
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "portal-arrow"
-  }, "\u2192")), /*#__PURE__*/React.createElement("a", {
-    className: "portal-card",
-    href: "#rss",
-    onClick: e => {
-      e.preventDefault();
-      setPage("rss");
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "portal-icon"
-  }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 24 24",
-    width: "22",
-    height: "22",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: "1.6"
-  }, /*#__PURE__*/React.createElement("path", {
-    d: "M5 19 a2 2 0 1 1 0 -0.01"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M5 12 a7 7 0 0 1 7 7"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M5 5 a14 14 0 0 1 14 14"
-  }))), /*#__PURE__*/React.createElement("h3", null, "CVE RSS"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement(L, {
-    en: "CVE reports, PoC and references",
-    ru: "Публикации CVE, PoC и ссылки",
-    lang: lang
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "portal-arrow"
-  }, "\u2192")))));
+function HomePage({ tweaks, setPage }) {
+  return React.createElement(ResearchArticle, { setPage, lang: tweaks.lang });
 }
 function CvPage({
   tweaks

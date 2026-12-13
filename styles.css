@@ -1458,6 +1458,9 @@ html[data-palette="dark"] .tweaks-seg button.is-active { background: var(--accen
 .paper-project time { display: block; font-size: 12pt; margin-top: .2em; }
 .paper-sources ol { margin: 0; padding-left: 1.5em; }
 .paper-sources li { margin-bottom: .5em; line-height: 1; overflow-wrap: anywhere; }
+.paper-sources--ieee ol { list-style: none; counter-reset: ieee-reference; padding-left: 2em; }
+.paper-sources--ieee li { counter-increment: ieee-reference; position: relative; }
+.paper-sources--ieee li::before { content: '[' counter(ieee-reference) ']'; position: absolute; left: -2em; width: 1.6em; white-space: nowrap; overflow-wrap: normal; }
 @media (max-width: 700px) { .research-paper { min-height: 0; padding: clamp(20px, 5vw, 2.5cm); } }
 @media print {
   @page { size: A4; margin: 2.5cm; }
