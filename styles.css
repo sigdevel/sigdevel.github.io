@@ -1424,3 +1424,47 @@ html[data-palette="dark"] .tweaks-seg button.is-active { background: var(--accen
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Russian home: manuscript formatting */
+.research-paper {
+  width: 100%; max-width: 21cm; min-height: 29.7cm; margin: 0 auto;
+  padding: 2.5cm; background: #fff; color: #111;
+  border: 1px solid #d5d5d5; box-shadow: var(--shadow-1);
+  font: 14pt/1 "Times New Roman", Times, serif;
+}
+.paper-header h1 {
+  margin: 0 0 1em; text-align: center; text-transform: uppercase;
+  font: bold 14pt/1 "Times New Roman", Times, serif;
+}
+.paper-label { margin: 0 0 1em; text-align: left; font-size: 14pt; font-weight: bold; }
+.paper-author { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-style: italic; line-height: 1; }
+.paper-author strong { font-weight: normal; }
+.research-paper a { color: #174b84; text-decoration: underline; overflow-wrap: anywhere; }
+.paper-section { margin-top: 1em; }
+.paper-section h2 { margin: 0 0 1em; text-align: center; font: bold 14pt/1 "Times New Roman", Times, serif; }
+.paper-section p { margin: 0 0 1em; text-indent: .5cm; line-height: 1; }
+.paper-abstract p { font-style: italic; }
+.paper-theses { margin: 0 0 1em; padding-left: 1.5em; }
+.paper-theses li { margin: 0 0 .5em; line-height: 1; }
+.paper-findings { border-top: 1px solid #aaa; margin: 1em 0; }
+.paper-project { border-bottom: 1px solid #ccc; }
+.paper-project summary { cursor: pointer; display: flex; align-items: center; gap: .5em; padding: .5em 0; font-weight: bold; }
+.paper-project summary::before { content: "+"; }
+.paper-project[open] summary::before { content: "?"; }
+.paper-project summary span:first-child { flex: 1; }
+.paper-count { font-size: 12pt; font-weight: normal; white-space: nowrap; }
+.paper-project ul { padding: 0 0 .5em 1.5em; margin: 0; }
+.paper-project li { margin-bottom: .5em; line-height: 1; }
+.paper-project time { display: block; font-size: 12pt; margin-top: .2em; }
+.paper-sources ol { margin: 0; padding-left: 1.5em; }
+.paper-sources li { margin-bottom: .5em; line-height: 1; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .research-paper { min-height: 0; padding: clamp(20px, 5vw, 2.5cm); } }
+@media print {
+  @page { size: A4; margin: 2.5cm; }
+  body { background: white; }
+  body::before, .sidebar, .mobile-menu-btn, .footer, .tweaks-toggle, .tweaks-panel { display: none !important; }
+  .layout { display: block; }
+  .content { padding: 0; }
+  .research-paper { width: auto; max-width: none; min-height: 0; padding: 0; border: 0; box-shadow: none; }
+  .research-paper a { color: inherit; }
+}
