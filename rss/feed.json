@@ -3780,6 +3780,80 @@
         "https://github.com/sigdevel/pocs/blob/main/res/gpac/MP4Box/203/203_gf_node_register_scenegraph_base_scenegraph_c_830",
         "https://www.vulncheck.com/advisories/gpac-mp4box-through-26.07.0-type-confusion-in-gf-sg-command-apply-mfnode-field-replace"
       ]
+    },
+    {
+      "title": "CVE-2026-151975: GPAC MP4Box through 26.07.0 Use-After-Free in gf_filter_packet_destroy",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-151975",
+      "imageUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-151975-a0248c13e66e/cve-cve-2026-151975-a0248c13e66e.png",
+      "textUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-151975-a0248c13e66e/cve-cve-2026-151975-a0248c13e66e.txt",
+      "date": "2026-12-14",
+      "message": 0,
+      "poc": [],
+      "references": [
+        "https://www.cve.org/CVERecord?id=CVE-2026-151975",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/151xxx/CVE-2026-151975.json",
+        "https://github.com/gpac/gpac/issues/4144",
+        "https://github.com/gpac/gpac/commit/e2a3ecb7b3c0d58a074915e735f40b91ae196c81",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/filter_core/filter_session.c#L3663-L3686",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/filter_core/filter.c#L3655-L3675",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/filter_core/filter_session.c#L763-L769",
+        "https://www.vulncheck.com/advisories/gpac-mp4box-through-26.07.0-use-after-free-in-gf-filter-packet-destroy"
+      ]
+    },
+    {
+      "title": "CVE-2026-151976: GPAC MP4Box through 26.07.0 NULL Pointer Dereference in gf_filter_pid_send_event_downstream",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-151976",
+      "imageUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-151976-64f2611f7637/cve-cve-2026-151976-64f2611f7637.png",
+      "textUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-151976-64f2611f7637/cve-cve-2026-151976-64f2611f7637.txt",
+      "date": "2026-12-14",
+      "message": 0,
+      "poc": [],
+      "references": [
+        "https://www.cve.org/CVERecord?id=CVE-2026-151976",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/151xxx/CVE-2026-151976.json",
+        "https://github.com/gpac/gpac/issues/4146",
+        "https://github.com/gpac/gpac/commit/84ed88f01bebb7acaa8ea9c9dc46f1d4c4dae12e",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/filter_core/filter_pid.c#L8328-L8344",
+        "https://www.vulncheck.com/advisories/gpac-mp4box-through-26.07.0-null-pointer-dereference-in-gf-filter-pid-send-event-downstream"
+      ]
+    },
+    {
+      "title": "CVE-2026-152918: GPAC MP4Box through 26.07.0 Type Confusion in Bitmap_BuildGraph via XMT",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-152918",
+      "imageUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-152918-53c300dd71f5/cve-cve-2026-152918-53c300dd71f5.png",
+      "textUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-152918-53c300dd71f5/cve-cve-2026-152918-53c300dd71f5.txt",
+      "date": "2026-12-15",
+      "message": 0,
+      "poc": [],
+      "references": [
+        "https://www.cve.org/CVERecord?id=CVE-2026-152918",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/152xxx/CVE-2026-152918.json",
+        "https://github.com/gpac/gpac/issues/4141",
+        "https://github.com/gpac/gpac/commit/91bc121c0c6b1eae7a716b3467db0ad000803e78",
+        "https://github.com/gpac/gpac/commit/84273878a1efa8fb5b26119b9bad6c768e075a01",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/scene_manager/loader_xmt.c#L2081-L2084",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/compositor/mpeg4_bitmap.c#L55-L57",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/scenegraph/base_scenegraph.c#L1309-L1313",
+        "https://www.vulncheck.com/advisories/gpac-mp4box-through-26.07.0-type-confusion-in-bitmap-buildgraph-via-xmt"
+      ]
+    },
+    {
+      "title": "CVE-2026-152919: GPAC MP4Box through 26.07.0 NULL Pointer Dereference via gf_node_replace_child",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-152919",
+      "imageUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-152919-a6265c2ec723/cve-cve-2026-152919-a6265c2ec723.png",
+      "textUrl": "https://raw.githubusercontent.com/sigdevel/sigdevel/master/generated/openwall-cves/cve-cve-2026-152919-a6265c2ec723/cve-cve-2026-152919-a6265c2ec723.txt",
+      "date": "2026-12-15",
+      "message": 0,
+      "poc": [],
+      "references": [
+        "https://www.cve.org/CVERecord?id=CVE-2026-152919",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/152xxx/CVE-2026-152919.json",
+        "https://github.com/gpac/gpac/issues/4142",
+        "https://github.com/gpac/gpac/commit/d61668af61986652ec1951ac9a31c66075efbf77",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/scenegraph/base_scenegraph.c#L2459-L2473",
+        "https://github.com/gpac/gpac/blob/v26.07.0/src/scenegraph/commands.c#L341-L345",
+        "https://www.vulncheck.com/advisories/gpac-mp4box-through-26.07.0-null-pointer-dereference-via-gf-node-replace-child"
+      ]
     }
   ]
 }
