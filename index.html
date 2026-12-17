@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@sigdevel — Alexander Shvedov · SDLC / DAST</title>
   <meta name="description" content="Alexander Shvedov — SDLC engineer and DAST researcher. CV, reviews, tools and CVE publications.">
+  <link rel="canonical" href="https://sigdevel.github.io/">
+  <meta property="og:url" content="https://sigdevel.github.io/">
   <link rel="me" href="https://infosec.exchange/@sigdevel">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +14,19 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <main class="content">
+      <h1>Alexander Shvedov (@sigdevel)</h1>
+      <p>SDLC engineer and DAST researcher focused on dynamic analysis, fuzzing and security research in open-source software.</p>
+      <nav aria-label="Site navigation"><a href="/">Home</a> &middot; <a href="/cv/">CV</a> &middot; <a href="/reviews/">Reviews</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/rss/">CVE RSS</a></nav>
+      <h2>Selected work</h2>
+      <ul>
+        <li><a href="/reviews/gpac-bdu-2025.html">GPAC / MP4Box vulnerabilities &mdash; BDU 2025 review</a></li>
+        <li><a href="/tools/run.html">ELF Assistant</a></li>
+        <li><a href="/rss/">CVE publications and proof-of-concept references</a></li>
+      </ul>
+    </main>
+  </div>
   <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
   <script src="/assets/cve-feed.js"></script>

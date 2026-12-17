@@ -215,25 +215,17 @@ function SidebarNav({
     className: "nav"
   }, PAGES.slice(0, 2).map(p => /*#__PURE__*/React.createElement("a", {
     key: p.id,
-    href: `#${p.id}`,
+    href: p.id === "home" ? "/" : `/${p.id}/`,
     "aria-current": page === p.id ? "page" : undefined,
-    onClick: e => {
-      e.preventDefault();
-      setPage(p.id);
-      setMobileOpen(false);
-    }
+    onClick: () => setMobileOpen(false)
   }, /*#__PURE__*/React.createElement("span", {
     className: "nav-dot",
     "aria-hidden": "true"
   }), p.label[tweaks.lang])), PAGES.slice(2).map(p => /*#__PURE__*/React.createElement("a", {
     key: p.id,
-    href: `#${p.id}`,
+    href: p.id === "home" ? "/" : `/${p.id}/`,
     "aria-current": page === p.id ? "page" : undefined,
-    onClick: e => {
-      e.preventDefault();
-      setPage(p.id);
-      setMobileOpen(false);
-    }
+    onClick: () => setMobileOpen(false)
   }, /*#__PURE__*/React.createElement("span", {
     className: "nav-dot",
     "aria-hidden": "true"
@@ -344,7 +336,7 @@ function ResearchArticle({ setPage, lang }) {
   ];
   const sourceNumbers = { 'GPAC / MP4Box': 1, 'libjxl / JPEG XL': 2, 'lwext4': 3,
     'MediaInfoLib': 4, 'FFmpeg': 5, 'VVdeC': 6, 'MicroQuickJS': 7, 'littlefs': 8, 'dhcpcd': 9 };
-  const feedLink = () => h('a', { href: '#rss', onClick: e => { e.preventDefault(); setPage('rss'); } }, t('ленте CVE RSS', 'CVE RSS feed'));
+  const feedLink = () => h('a', { href: '/rss/' }, t('ленте CVE RSS', 'CVE RSS feed'));
   return h('article', { className: 'research-paper' },
     h('header', { className: 'paper-header' },
       h('h1', null, t('ИССЛЕДОВАНИЕ БЕЗОПАСНОСТИ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ С ОТКРЫТЫМ ИСХОДНЫМ КОДОМ', 'SECURITY RESEARCH IN OPEN-SOURCE SOFTWARE')),
@@ -363,7 +355,7 @@ function ResearchArticle({ setPage, lang }) {
         h('li', null, t('Исследование безопасности приложений методами динамического анализа и фаззинга, в том числе с учётом структуры входных данных.', 'Researching application security through dynamic analysis and fuzzing, including structure-aware testing.')),
         h('li', null, t('Разработка инструментов и тестовых окружений для анализа программного обеспечения и воспроизведения дефектов.', 'Developing tools and test environments for software analysis and defect reproduction.')),
         h('li', null, t('Проведение работ по оценке безопасности и подготовке к сертификации; публикация результатов и взаимодействие с разработчиками открытых проектов.', 'Assessing security and preparing for certification; publishing findings and working with open-source maintainers.'))),
-      h('p', null, t('В исследованиях применяется инструментарий фаззинга AFL++; сведения об опыте и проектах приведены в ', 'The research uses AFL++ fuzzing tools; further details on experience and projects are available in the '), h('a', { href: '#cv', onClick: e => { e.preventDefault(); setPage('cv'); } }, 'CV'), '.')),
+      h('p', null, t('В исследованиях применяется инструментарий фаззинга AFL++; сведения об опыте и проектах приведены в ', 'The research uses AFL++ fuzzing tools; further details on experience and projects are available in the '), h('a', { href: '/cv/' }, 'CV'), '.')),
     h('section', { className: 'paper-section' }, h('h2', null, t('Аргументация', 'Results')),
       h('p', null, t('Практическую основу составляют публикации об обнаруженных уязвимостях. Ниже записи из ', 'The practical basis consists of published vulnerability disclosures. Entries from the '), feedLink(), t(' сгруппированы по исследованным продуктам; каждая ссылка ведёт к соответствующей публикации или записи CVE.', ' are grouped below by the products studied; each link leads to the relevant disclosure or CVE record.')),
       !posts && !failed && h('p', { role: 'status' }, t('Загрузка публикаций…', 'Loading publications…')),
@@ -887,22 +879,22 @@ function TweaksPanel({
 function App() {
   const [tweaks, setTweaks] = useTweaks();
   const [page, setPage] = useState(() => {
-    const hash = window.location.hash.replace("#", "");
-    if (PAGES.some(p => p.id === hash)) return hash;
     return /^\/rss\/(?:index\.html)?$/.test(window.location.pathname) ? "rss" : "home";
   });
   const [tweaksOpen, setTweaksOpen] = useState(false);
   const [tweaksAvailable, setTweaksAvailable] = useState(false);
   useEffect(() => {
-    const onHash = () => {
-      const h = window.location.hash.replace("#", "");
-      if (PAGES.find(p => p.id === h)) setPage(h);
+    const redirectLegacyHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (/^\/(?:index\.html)?$/.test(window.location.pathname) && ["cv", "reviews", "tools", "rss"].includes(hash)) {
+        window.location.replace(`/${hash}/`);
+      }
     };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    redirectLegacyHash();
+    window.addEventListener("hashchange", redirectLegacyHash);
+    return () => window.removeEventListener("hashchange", redirectLegacyHash);
   }, []);
   useEffect(() => {
-    window.location.hash = page;
     document.title = page === "rss" ? "CVE RSS — @sigdevel" : "@sigdevel — Alexander Shvedov · SDLC / DAST";
     window.scrollTo({
       top: 0,
